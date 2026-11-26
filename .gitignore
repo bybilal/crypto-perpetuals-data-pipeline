@@ -1,36 +1,67 @@
-# Python virtual environment
+# Python environments, caches, distributions and local editors
 .venv/
-
-# Python cache
+venv/
 __pycache__/
 *.py[cod]
-
-# macOS
-.DS_Store
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# Editor files
-.vscode/
-.idea/
-
-
-data/raw/
-data/*.sqlite3
-# Legacy raw captures
-src/data/
-
-# Generated databases, backups, logs and packaging
-data/**/*.sqlite3*
-data/**/*.db*
-data/backups/
-logs/
-*.jsonl
-*.log
 .pytest_cache/
 *.egg-info/
 build/
 dist/
+*.whl
+.DS_Store
+.vscode/
+.idea/
+
+# Private configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime roots, backups, operational state and private galleries
+data/
+logs/
+backups/
+.local/
+design/_local/
+*.log
+*.log.*
+*.jsonl
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.lock-journal
+
+# Actual timestamped raw captures if an alternate output path is inside the checkout
+*_oi_[0-9]*T[0-9]*Z.json
+*_klines_[0-9]*T[0-9]*Z.json
+exchangeInfo_[0-9]*T[0-9]*Z.json
+
+# Private operation dossiers, receipts, archives and test-only TLS material
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.bundle
+*.bak
+*.backup
+*.crt
+.envrc
+prompt-archive/
+private-operations/
+private/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Response bodies and receipts generated under alternate workspace roots
+raw/
+body.json
+receipt.json
+*.backup-*
+*.env
+.pypirc

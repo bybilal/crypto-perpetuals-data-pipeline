@@ -8,7 +8,7 @@ After installing this branch into its own virtual environment (`python3 -m venv 
 
 ```sh
 # Use the existing data root explicitly when running from the reliability worktree.
-export CRYPTO_PIPELINE_ROOT=/Users/b/Developer/crypto-perpetuals-data-pipeline
+export CRYPTO_PIPELINE_ROOT="$PWD"
 .venv/bin/python -m crypto_pipeline.catchup --dry-run
 .venv/bin/python -m crypto_pipeline.catchup --execute --max-pages 4
 .venv/bin/python -m crypto_pipeline.catchup --audit

@@ -1,4 +1,5 @@
-# Import main from .cli for use below.
+"""Run the pipeline only when explicitly invoked through python -m."""
 from .cli import main
-# Stop this operation with SystemExit(main()).
-raise SystemExit(main())
+
+if __name__ == "__main__":
+    raise SystemExit(main())

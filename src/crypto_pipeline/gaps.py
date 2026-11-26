@@ -49,6 +49,21 @@ def reconcile(c, now_ms=None, run_id=None, start_ms=None):
             c.execute('UPDATE monitoring_windows SET checked_through_ms=?,reconciled_ms=? WHERE exchange=? AND symbol=? AND dataset=? AND interval=?',(cursor,now,*key))
 
 
+def reconcile_targets(c,symbol,dataset,targets,as_of_ms,run,observed_ms):
+    """Recheck only selected five-minute boundaries without advancing any continuous coverage cursor."""
+    if dataset=="metadata":return
+    table=STREAMS[dataset]
+    key=("binance_usdm",symbol,dataset,"5m")
+    canonical=dict(c.execute(f"SELECT bucket_end_ms,raw_file_id FROM {table} WHERE symbol=? AND bucket_end_ms BETWEEN ? AND ?",(symbol,targets[0],targets[-1])))
+    missing=[];found=[]
+    for end in targets:
+        if end>as_of_ms-GRACE[dataset]:continue
+        if end in canonical:found.append((observed_ms,observed_ms,run,canonical[end],*key,end))
+        else:missing.append((*key,end,observed_ms,observed_ms,run))
+    c.executemany("INSERT OR IGNORE INTO observation_gaps VALUES(?,?,?,?,?,?,?,'missing',NULL,?,NULL,NULL)",missing)
+    c.executemany("""UPDATE observation_gaps SET status='recovered',recovered_ms=?,reconciled_ms=?,recovered_run_id=?,raw_file_id=?
+                     WHERE exchange=? AND symbol=? AND dataset=? AND interval=? AND bucket_end_ms=? AND status='missing'""",found)
+
 def ranges(boundaries):
     groups=[]
     for t in sorted(boundaries):

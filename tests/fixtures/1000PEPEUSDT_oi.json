@@ -1,23 +1,23 @@
 [
   {
     "symbol": "1000PEPEUSDT",
-    "sumOpenInterest": "23368409417.00000000",
-    "sumOpenInterestValue": "118505877.83549040",
-    "CMCCirculatingSupply": "413772350098.13043000",
-    "timestamp": 1793991300000
+    "sumOpenInterest": "20.000001",
+    "sumOpenInterestValue": "300.87000",
+    "CMCCirculatingSupply": "10000.0000",
+    "timestamp": 1793988000000
   },
   {
     "symbol": "1000PEPEUSDT",
-    "sumOpenInterest": "23366586642.00000000",
-    "sumOpenInterestValue": "118386577.55582657",
-    "CMCCirculatingSupply": "413772350098.13043000",
-    "timestamp": 1793991600000
+    "sumOpenInterest": "21.000001",
+    "sumOpenInterestValue": "301.87000",
+    "CMCCirculatingSupply": "10000.0000",
+    "timestamp": 1793988300000
   },
   {
     "symbol": "1000PEPEUSDT",
-    "sumOpenInterest": "23364060039.00000000",
-    "sumOpenInterestValue": "118374010.18759350",
-    "CMCCirculatingSupply": "413772350098.13043000",
-    "timestamp": 1793991900000
+    "sumOpenInterest": "22.000001",
+    "sumOpenInterestValue": "302.87000",
+    "CMCCirculatingSupply": "10000.0000",
+    "timestamp": 1793988600000
   }
 ]

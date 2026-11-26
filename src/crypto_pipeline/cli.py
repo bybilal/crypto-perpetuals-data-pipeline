@@ -2,6 +2,7 @@
 # Import argparse for use below.
 import argparse
 from .locking import pipeline_lock
+from .access_breaker import check, Suspended
 from .lineage import tracked_run
 from .coverage import display_recent_coverage
 # Import perf_counter from time for use below.
@@ -46,7 +47,7 @@ def display_stage(number, title):
 # ----------------------------------------
 
 # Coordinate the local ingestion pipeline.
-def run_pipeline(offline=False, limit=3, coverage=False):
+def run_pipeline(offline=False, limit=3, coverage=False, *, fetch_metadata=True):
     """
     Coordinate the local ingestion pipeline.
 
@@ -80,7 +81,7 @@ def run_pipeline(offline=False, limit=3, coverage=False):
 
     else:
         # Fetch and save the configured Binance market-data responses; store the result in stats.
-        stats = fetch_market_data(limit=limit)
+        stats = fetch_market_data(limit=limit, fetch_metadata=fetch_metadata)
 
         # Write the formatted output to the terminal.
         console.print()
@@ -217,6 +218,11 @@ def main():
             try:
                 # Coordinate fetch, normalization, database storage and terminal reporting.
                 # Serialize manual and scheduled CLI runs through the same database lock.
+                if not args.offline:
+                    try:check()
+                    except Suspended:
+                        emit("pipeline", "skipped", execution="skipped", reason="provider_access_suspended")
+                        return 0
                 with pipeline_lock(DB_PATH), tracked_run(DB_PATH, run_id, args.offline):
                     run_pipeline(offline=args.offline, limit=args.limit, coverage=args.coverage)
                 emit("pipeline", "completed")

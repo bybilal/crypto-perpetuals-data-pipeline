@@ -9,6 +9,7 @@ from urllib.error import HTTPError, URLError
 from .config import DB_PATH, PROJECT_ROOT
 from .events import logging_run, emit
 from .recovery import plan, execute_job
+from .access_breaker import check, Suspended
 
 DAY = 86400000
 # Collector requests 25 five-minute records. Keep a conservative extra interval.
@@ -45,6 +46,14 @@ def inspect(path,now):
 
 def run(path,logs,max_pages=4,execute=False,clock=lambda:time.time_ns()//1000000):
     if not 1<=max_pages<=8:raise ValueError('max-pages must be 1..8')
+    if execute:
+        try:check()
+        except Suspended:
+            with logging_run(logs,human=True):
+                try:check()
+                except Suspended:pass
+                emit('catchup','skipped',execution='skipped',reason='provider_access_suspended')
+            return 0
     reason,jobs,outside,warning=inspect(path,clock())
     print(json.dumps({'eligible':reason is None,'skip_reason':reason,'planned_pages':len(jobs),'selected':jobs[:max_pages], 'outside_oi_window':len(outside),'oi_within_three_days_of_retention':warning}))
     if not execute:return 0

@@ -21,7 +21,7 @@ Timeout is 30 seconds/request; transient errors and 429 receive at most three at
 Original response bytes are saved under `data/raw/coingecko/<capture-id>/`; a manifest records endpoints, independent retrieval times and SHA-256 checksums. Incomplete captures retain their received bytes but cannot ingest without a complete manifest. The directory is ignored by Git.
 
 ```bash
-python -m crypto_pipeline.coingecko_cli --replay data/raw/coingecko/bb3865fca08e46b48959915ed57afe4c --human-log
+python -m crypto_pipeline.coingecko_cli --replay "data/raw/coingecko/$CAPTURE_ID" --human-log
 ```
 
 Replay makes no network requests. Paths `--db-path`, `--raw-dir`, and `--log-dir` can be overridden for isolated work. Fetching does not hold the database lock; the short migration/load transaction shares the Binance lock. If collection is active, retry ingestion using the printed capture path. A failed command returns exit code 1 and logs a failed event. Normal completion produces structured JSONL and optional plain text logs, plus a minimal Rich summary.
@@ -32,25 +32,9 @@ Two market_sources rows retain response paths, checksums and retrieval times. Th
 
 Duplicate processing of the same capture path verifies both digest and retrieval timestamp and leaves existing rows unchanged. New capture directories create historical snapshots even if the provider's cached values/timestamp have not changed. Absolute source paths identify captures; moving/copying raw directories is not currently a portable deduplication mechanism. Keep them at their original location. No effective-dated category-removal inference is performed.
 
-## First actual rows
+## Capture semantics
 
-Capture `bb3865fca08e46b48959915ed57afe4c` inserted:
-
-- market_sources IDs **1** (Bitcoin) and **2** (category definitions), retrieval milliseconds **1794012219124** and **1794012220491**.
-- One market_snapshots row: provider coingecko, coin bitcoin, source_id 1, currency USD, provider timestamp **1794012113000**.
-- Eight categories with source_id 2, and eight Bitcoin memberships with source_id 1: `bitcoin-ecosystem`, `coinbase-50-index`, `ftx-holdings`, `gmci-30-index`, `gmci-index`, `layer-1`, `proof-of-work-pow`, `smart-contract-platform`.
-
-| Measurement | Exact stored decimal text | Unit |
-|---|---|---|
-| price | 75875 | USD/BTC |
-| market_cap | 1525696565665 | USD |
-| fdv | 1525708705883 | USD |
-| circulating_supply | 20107665.0 | BTC |
-| total_supply | 20107825.0 | BTC |
-| max_supply | 21000000.0 | BTC |
-| volume_24h | 28844731339 | USD |
-
-These are source observations, not recomputed valuations. FDV methodology remains provider-defined; do not substitute price × maximum supply or force equality. Collection time differs from provider update time. No PEPE data or joins were added; its native mapping remains pending and multiplier NULL.
+Each capture has its own identifier, retrieval timestamp and source checksum. Replaying its stored bytes preserves the same market snapshot and category memberships. Track missing measurements as SQL NULL. Bitcoin market capitalization and FDV use the source's USD valuations. The 1000PEPE underlying identity remains pending.
 
 ## Verification
 
