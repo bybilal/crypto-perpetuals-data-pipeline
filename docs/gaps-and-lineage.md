@@ -41,7 +41,7 @@ Recovered history is retained. Deletion of recovered market records is outside t
 ## Read-only status
 
 ```bash
-cd /Users/b/Developer/crypto-perpetuals-data-pipeline
+# Run from the repository root.
 source .venv/bin/activate
 python -m crypto_pipeline.gaps status
 python -m crypto_pipeline.gaps status --db-path /path/to/copy.sqlite3

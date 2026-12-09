@@ -64,11 +64,24 @@ from .config import PROJECT_ROOT, RAW_DIR
 # ----------------------------------------
 
 # Fetch and preserve the original API response.
-def request_and_save(url, filename_prefix):
+from . import access_breaker
+
+def request_and_save(url, filename_prefix, *, capture_dir=None, max_attempts=3):
+    if capture_dir is None and max_attempts == 3:
+        return access_breaker.request(_request_and_save, url, filename_prefix)
+    if not 1 <= max_attempts <= 3:
+        raise ValueError("Expected one to three transport attempts")
+
+    def capture(endpoint, prefix):
+        return _request_and_save(endpoint, prefix, capture_dir=capture_dir, max_attempts=max_attempts)
+
+    return access_breaker.request(capture, url, filename_prefix)
+
+def _request_and_save(url, filename_prefix, *, capture_dir=None, max_attempts=3):
     """Fetch and preserve the original API response."""
 
     # Only retry temporary server/transport failures, with a bounded total of three attempts.
-    for attempt in range(3):
+    for attempt in range(max_attempts):
         try:
             # Always use the same requested host and close each response after reading it.
             with urlopen(url, timeout=10) as response:
@@ -77,14 +90,14 @@ def request_and_save(url, filename_prefix):
             break
         except HTTPError as error:
             # Access restrictions and rate limits surface immediately for the next scheduled run.
-            if error.code not in (500, 502, 503, 504) or attempt == 2:
+            if error.code not in (500, 502, 503, 504) or attempt == max_attempts - 1:
                 raise
             # Release the failed response before waiting for a retry.
             error.close()
             emit("fetch", "retry", attempt=attempt + 1, status=error.code)
         except (URLError, TimeoutError) as error:
             # Preserve the final exception for normal request-error reporting.
-            if attempt == 2:
+            if attempt == max_attempts - 1:
                 raise
             emit("fetch", "retry", attempt=attempt + 1, error=str(error))
         # Wait two seconds, then four seconds, between attempts.
@@ -96,7 +109,7 @@ def request_and_save(url, filename_prefix):
     ).strftime("%Y%m%dT%H%M%S%fZ")
 
     # Construct the path or ratio from the specified components; store the result in path.
-    path = RAW_DIR / f"{filename_prefix}_{timestamp}.json"
+    path = (RAW_DIR if capture_dir is None else capture_dir) / f"{filename_prefix}_{timestamp}.json"
 
     # Store original bytes before parsing.
     # Exclusive creation prevents an unexpected filename collision from replacing a capture.
@@ -174,7 +187,7 @@ def fetch_exchange_info():
 # ----------------------------------------
 
 # Fetch market observations and contract metadata.
-def fetch_market_data(limit=LIMIT):
+def fetch_market_data(limit=LIMIT, *, fetch_metadata=True):
     """Fetch market observations and contract metadata."""
 
     # Both endpoints support this bounded request size.
@@ -238,6 +251,8 @@ def fetch_market_data(limit=LIMIT):
                 stats["successful_requests"] += 1
 
             except HTTPError as error:
+                if error.code in (401, 403, 418, 429, 451):
+                    raise
                 # Update stats['failed_requests'] using 1 for this step.
                 stats["failed_requests"] += 1
 
@@ -275,6 +290,9 @@ def fetch_market_data(limit=LIMIT):
                     str(error),
                 )
 
+    if not fetch_metadata:
+        return stats
+
     # Fetch exchange-wide metadata once, not per symbol.
     try:
         # Fetch one exchangeInfo response and inspect the selected contracts.
@@ -286,6 +304,7 @@ def fetch_market_data(limit=LIMIT):
         stats["saved_files"] += 1
 
     except HTTPError as error:
+        if error.code == 451:raise
         # Update stats['failed_requests'] using 1 for this step.
         stats["failed_requests"] += 1
 

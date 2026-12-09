@@ -60,7 +60,7 @@ All edges represent enforced FKs when SQLite foreign_keys is enabled. Contracts 
 Fresh installations seed mappings after Binance native assets exist. Subsequent loads do not overwrite reviewed mappings. This is database preparation only: mapping review remains necessary before PEPE cross-provider joins. The next separately approved milestone will add the client, raw capture and validated snapshot/category ingestion with mocked API tests.
 
 ```bash
-cd /Users/b/Developer/crypto-perpetuals-data-pipeline
+# Run from the repository root.
 source .venv/bin/activate
 python -m pytest -q
 python scripts/validate_pipeline.py

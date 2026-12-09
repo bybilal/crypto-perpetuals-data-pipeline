@@ -1,5 +1,6 @@
 # Import io for use below.
 import io
+import pytest
 # Import HTTPError from urllib.error for use below.
 from urllib.error import HTTPError
 # Import binance from crypto_pipeline for use below.
@@ -36,12 +37,9 @@ def test_restricted_access_is_reported_without_alternate_hosts(tmp_path,monkeypa
         raise HTTPError(url,451,'Unavailable',None,io.BytesIO(b'restricted access'))
     # Call monkeypatch.setattr with the supplied arguments.
     monkeypatch.setattr(binance,'urlopen',restricted)
-    # Fetch and save the configured Binance market-data responses; store the result in stats.
-    stats=binance.fetch_market_data()
-    # Verify the expected condition: stats == {'successful_requests': 0, 'failed_requests': 5, 'saved_files': 0}.
-    assert stats=={'successful_requests':0,'failed_requests':5,'saved_files':0}
-    # Verify the expected condition: len(calls) == 5.
-    assert len(calls)==5
+    with pytest.raises(HTTPError):
+        binance.fetch_market_data()
+    assert len(calls)==1
     # Verify the expected condition: all((url.startswith('https://fapi.binance.com/') for url in calls)).
     assert all(url.startswith('https://fapi.binance.com/') for url in calls)
     # Verify the expected condition: list(tmp_path.iterdir()) == [].

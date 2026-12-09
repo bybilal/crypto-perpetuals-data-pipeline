@@ -1,0 +1,1146 @@
+{
+  "version": "binance-usdm-manifest/1",
+  "venue": "binance_usdm",
+  "instruments": [
+    {
+      "native": {
+        "baseAsset": "BTC",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "1000",
+            "minQty": "0.001",
+            "stepSize": "0.001"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "120",
+            "minQty": "0.001",
+            "stepSize": "0.001"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "50"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9700",
+            "multiplierUp": "1.0300"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "4529764",
+            "minPrice": "556.80",
+            "tickSize": "0.10"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1567965300000,
+        "pair": "BTCUSDT",
+        "pricePrecision": 2,
+        "quantityPrecision": 3,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "BTCUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "1000PEPE",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "800000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "100000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.8500",
+            "multiplierUp": "1.1500"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "200",
+            "minPrice": "0.0000001",
+            "tickSize": "0.0000001"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1683244800000,
+        "pair": "1000PEPEUSDT",
+        "pricePrecision": 7,
+        "quantityPrecision": 0,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "1000PEPEUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "ETH",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "10000",
+            "minQty": "0.001",
+            "stepSize": "0.001"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "2000",
+            "minQty": "0.001",
+            "stepSize": "0.001"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "20"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9700",
+            "multiplierUp": "1.0300"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "306177",
+            "minPrice": "39.86",
+            "tickSize": "0.01"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1574840700000,
+        "pair": "ETHUSDT",
+        "pricePrecision": 2,
+        "quantityPrecision": 3,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "ETHUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "BNB",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "100000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "2000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "100000",
+            "minPrice": "6.600",
+            "tickSize": "0.010"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1581321600000,
+        "pair": "BNBUSDT",
+        "pricePrecision": 3,
+        "quantityPrecision": 2,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "BNBUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "SOL",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "1000000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "80000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9700",
+            "multiplierUp": "1.0300"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "6857",
+            "minPrice": "0.4200",
+            "tickSize": "0.0100"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1600066800000,
+        "pair": "SOLUSDT",
+        "pricePrecision": 4,
+        "quantityPrecision": 2,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "SOLUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "XRP",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "10000000",
+            "minQty": "0.1",
+            "stepSize": "0.1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "2000000",
+            "minQty": "0.1",
+            "stepSize": "0.1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "100000",
+            "minPrice": "0.0143",
+            "tickSize": "0.0001"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1578298800000,
+        "pair": "XRPUSDT",
+        "pricePrecision": 4,
+        "quantityPrecision": 1,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "XRPUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "DOGE",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "300000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "30000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9000",
+            "multiplierUp": "1.1000"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "30",
+            "minPrice": "0.002440",
+            "tickSize": "0.000010"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1594371600000,
+        "pair": "DOGEUSDT",
+        "pricePrecision": 6,
+        "quantityPrecision": 0,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "DOGEUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "ADA",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "30000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "3000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "20000",
+            "minPrice": "0.00010",
+            "tickSize": "0.00010"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1580457600000,
+        "pair": "ADAUSDT",
+        "pricePrecision": 5,
+        "quantityPrecision": 0,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "ADAUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "LINK",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "700000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "50000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "20"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9000",
+            "multiplierUp": "1.1000"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "100000",
+            "minPrice": "0.001",
+            "tickSize": "0.001"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1579248000000,
+        "pair": "LINKUSDT",
+        "pricePrecision": 3,
+        "quantityPrecision": 2,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "LINKUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "AVAX",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "500000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "50000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9000",
+            "multiplierUp": "1.1000"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "2403",
+            "minPrice": "0.0010",
+            "tickSize": "0.0010"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1600844400000,
+        "pair": "AVAXUSDT",
+        "pricePrecision": 4,
+        "quantityPrecision": 0,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "AVAXUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "LTC",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "170000",
+            "minQty": "0.001",
+            "stepSize": "0.001"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "100000",
+            "minQty": "0.001",
+            "stepSize": "0.001"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "20"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "100000",
+            "minPrice": "0.01",
+            "tickSize": "0.01"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1578557100000,
+        "pair": "LTCUSDT",
+        "pricePrecision": 2,
+        "quantityPrecision": 3,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "LTCUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "BCH",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "20000",
+            "minQty": "0.001",
+            "stepSize": "0.001"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "2000",
+            "minQty": "0.001",
+            "stepSize": "0.001"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "20"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "100000",
+            "minPrice": "4",
+            "tickSize": "0.01"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1576745700000,
+        "pair": "BCHUSDT",
+        "pricePrecision": 2,
+        "quantityPrecision": 3,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "BCHUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "DOT",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "3000000",
+            "minQty": "0.1",
+            "stepSize": "0.1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "300000",
+            "minQty": "0.1",
+            "stepSize": "0.1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "200",
+            "minPrice": "0.000100",
+            "tickSize": "0.000100"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1598079600000,
+        "pair": "DOTUSDT",
+        "pricePrecision": 6,
+        "quantityPrecision": 1,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "DOTUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "TRX",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "20000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "5000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "20000",
+            "minPrice": "0.00132",
+            "tickSize": "0.00001"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1579075500000,
+        "pair": "TRXUSDT",
+        "pricePrecision": 5,
+        "quantityPrecision": 0,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "TRXUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "ATOM",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "2000000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "200000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9000",
+            "multiplierUp": "1.1000"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "100000",
+            "minPrice": "0.001",
+            "tickSize": "0.001"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1581077400000,
+        "pair": "ATOMUSDT",
+        "pricePrecision": 3,
+        "quantityPrecision": 2,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "ATOMUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "NEAR",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "5000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "400000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9000",
+            "multiplierUp": "1.1000"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "1000",
+            "minPrice": "0.0480",
+            "tickSize": "0.0010"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1602748800000,
+        "pair": "NEARUSDT",
+        "pricePrecision": 4,
+        "quantityPrecision": 0,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "NEARUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "FIL",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "6000000",
+            "minQty": "0.1",
+            "stepSize": "0.1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "600000",
+            "minQty": "0.1",
+            "stepSize": "0.1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9000",
+            "multiplierUp": "1.1000"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "2000",
+            "minPrice": "0.000100",
+            "tickSize": "0.000100"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1602828000000,
+        "pair": "FILUSDT",
+        "pricePrecision": 6,
+        "quantityPrecision": 1,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "FILUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "ETC",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "400000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "40000",
+            "minQty": "0.01",
+            "stepSize": "0.01"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "20"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9000",
+            "multiplierUp": "1.1000"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "100000",
+            "minPrice": "0.001",
+            "tickSize": "0.001"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1579161600000,
+        "pair": "ETCUSDT",
+        "pricePrecision": 3,
+        "quantityPrecision": 2,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "ETCUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "XLM",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "10000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "2000000",
+            "minQty": "1",
+            "stepSize": "1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "20000",
+            "minPrice": "0.00648",
+            "tickSize": "0.00001"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1579507200000,
+        "pair": "XLMUSDT",
+        "pricePrecision": 5,
+        "quantityPrecision": 0,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "XLMUSDT"
+      },
+      "underlying_multiplier": null
+    },
+    {
+      "native": {
+        "baseAsset": "AAVE",
+        "baseAssetPrecision": 8,
+        "contractSize": null,
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "maxQty": "78000",
+            "minQty": "0.1",
+            "stepSize": "0.1"
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "9000",
+            "minQty": "0.1",
+            "stepSize": "0.1"
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "limit": 200
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "notional": "5"
+          },
+          {
+            "filterType": "PERCENT_PRICE",
+            "multiplierDecimal": "4",
+            "multiplierDown": "0.9000",
+            "multiplierUp": "1.1000"
+          },
+          {
+            "filterType": "POSITION_RISK_CONTROL",
+            "positionControlSide": "NONE"
+          },
+          {
+            "filterType": "PRICE_FILTER",
+            "maxPrice": "38702",
+            "minPrice": "0.010",
+            "tickSize": "0.010"
+          }
+        ],
+        "marginAsset": "USDT",
+        "onboardDate": 1602831600000,
+        "pair": "AAVEUSDT",
+        "pricePrecision": 3,
+        "quantityPrecision": 1,
+        "quoteAsset": "USDT",
+        "quotePrecision": 8,
+        "status": "TRADING",
+        "symbol": "AAVEUSDT"
+      },
+      "underlying_multiplier": null
+    }
+  ]
+}

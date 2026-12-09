@@ -115,7 +115,7 @@ Planned local commit messages: `fix: harden ingestion status metadata and covera
 From the repository:
 
 ```bash
-cd /Users/b/Developer/crypto-perpetuals-data-pipeline
+# Run from the repository root.
 source .venv/bin/activate
 python -m pytest -q
 python scripts/validate_pipeline.py

@@ -24,3 +24,9 @@ def no_network(monkeypatch):
         raise AssertionError("Tests must never access the network")
     # Call monkeypatch.setattr with the supplied arguments.
     monkeypatch.setattr(socket.socket, "connect", blocked)
+
+
+@pytest.fixture(autouse=True)
+def isolated_breaker(tmp_path_factory, monkeypatch):
+    from crypto_pipeline import access_breaker
+    monkeypatch.setattr(access_breaker, 'STATE_PATH', tmp_path_factory.mktemp('breaker') / 'access.json')

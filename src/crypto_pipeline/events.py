@@ -67,3 +67,9 @@ def logging_run(directory, human=False):
             if human_file:
                 # Close the open resource and release its operating-system handle.
                 human_file.close()
+
+
+def current_run_id():
+    """Expose only the active ID, never logging file handles."""
+    sink = _current.get()
+    return sink[2] if sink else None
