@@ -102,6 +102,10 @@ def inventory(root, key, attempts, evidence):
             raise ValueError("invalid operation log identity")
         for ext in (".log", ".jsonl"):
             _mark(files, "logs/"+identity+ext, root/"logs"/(identity+ext), device)
+    # A historical grant's aggregate footprint includes its per-batch receipt files.
+    if key.startswith("range-"):
+        for path in state.glob("storage-" + key + "-batch-*.jsonl"):
+            _mark(files, "batch_meter/" + path.name, path, device)
     for aid in attempts:
         for basename in (aid, "."+aid):
             directory = raw/basename
