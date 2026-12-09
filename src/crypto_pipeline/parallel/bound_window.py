@@ -145,6 +145,11 @@ def checked_root(root, environment):
             raise ValueError("Binding rehearsal requires a guarded private child directory")
     else:
         raise ValueError("Unknown environment")
+    return checked_installation_paths(root)
+
+
+def checked_installation_paths(root):
+    """Validate file identities after the caller has established the installation root."""
     for name in ("data/db/market_data.sqlite3", "data/state", "data/raw", "logs",
                  "data/raw/v2", "data/state/dispatch.sqlite3", "data/state/one-slot.sqlite3",
                  "data/state/binance-access.json", "data/state/operator-paused"):
